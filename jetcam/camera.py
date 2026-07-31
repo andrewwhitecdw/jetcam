@@ -38,7 +38,7 @@ class Camera(traitlets.HasTraits):
         if change['new'] and not change['old']:
             # transition from not running -> running
             self._running = True
-            self.thread = threading.Thread(target=self._capture_frames)
+            self.thread = threading.Thread(target=self._capture_frames, daemon=True)
             self.thread.start()
         elif change['old'] and not change['new']:
             # transition from running -> not running
