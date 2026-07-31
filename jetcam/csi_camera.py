@@ -22,7 +22,7 @@ class CSICamera(Camera):
 
             if not re:
                 raise RuntimeError('Could not read image from camera.')
-        except:
+        except Exception:
             raise RuntimeError(
                 'Could not initialize camera.  Please see error trace.')
 
